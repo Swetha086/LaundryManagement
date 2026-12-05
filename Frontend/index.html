@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laundry Service Management</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>Laundry Service Management</h1>
+        <p>Manage your laundry orders easily</p>
+    </header>
+
+    <div class="container">
+
+        <h2 id="formTitle">Add Laundry Order</h2>
+
+        <form id="orderForm">
+
+            <input type="hidden" id="orderId">
+
+            <div class="form-group">
+                <label>Customer Name</label>
+                <input type="text" id="customerName" placeholder="Enter customer name" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="text" id="phone" placeholder="Enter phone number" required>
+            </div>
+
+            <div class="form-group">
+                <label>Service Type</label>
+                <select id="serviceType" required>
+                    <option value="">Select Service</option>
+                    <option value="Washing">Washing</option>
+                    <option value="Dry Cleaning">Dry Cleaning</option>
+                    <option value="Ironing">Ironing</option>
+                    <option value="Washing and Ironing">Washing and Ironing</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Cloth Quantity</label>
+                <input type="number" id="clothQuantity" min="1" placeholder="Enter cloth quantity" required>
+            </div>
+
+            <div class="form-group">
+                <label>Total Amount</label>
+                <input type="number" id="totalAmount" min="0" step="0.01" placeholder="Enter total amount" required>
+            </div>
+
+            <div class="form-group">
+                <label>Order Status</label>
+                <select id="orderStatus" required>
+                    <option value="">Select Status</option>
+                    <option value="Pending">Pending</option>
+                    <option value="Processing">Processing</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Delivered">Delivered</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Order Date</label>
+                <input type="date" id="orderDate" required>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" id="submitBtn">Add Order</button>
+                <button type="button" class="clear-btn" onclick="clearForm()">Clear</button>
+            </div>
+
+        </form>
+
+        <hr>
+
+        <h2>Search Laundry Order</h2>
+
+        <div class="search-box">
+            <input type="number" id="searchId" placeholder="Enter Order ID">
+            <button onclick="searchOrder()">Search</button>
+            <button class="show-btn" onclick="getAllOrders()">Show All</button>
+        </div>
+
+        <h2>All Laundry Orders</h2>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Customer Name</th>
+                        <th>Phone</th>
+                        <th>Service Type</th>
+                        <th>Cloth Quantity</th>
+                        <th>Total Amount</th>
+                        <th>Status</th>
+                        <th>Order Date</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="orderTable">
+                    <tr>
+                        <td colspan="9">Loading orders...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 Laundry Service Management System</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

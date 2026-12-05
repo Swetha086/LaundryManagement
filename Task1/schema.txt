@@ -1,0 +1,37 @@
+
+PROJECT NAME: Laundry Service Management System
+
+DATABASE NAME: laundry_management
+
+TABLE NAME: laundry_orders
+
+1. orderId
+   Data Type: BIGINT
+   Constraint: PRIMARY KEY, AUTO_INCREMENT
+
+2. customerName
+   Data Type: VARCHAR(100)
+   Constraint: NOT NULL
+
+3. phone
+   Data Type: VARCHAR(15)
+   Constraint: NOT NULL
+
+4. serviceType
+   Data Type: VARCHAR(50)
+   Constraint: NOT NULL
+
+5. clothQuantity
+   Data Type: INTEGER
+   Constraint: NOT NULL
+
+6. totalAmount
+   Data Type: DOUBLE
+   Constraint: NOT NULL
+
+7. orderStatus
+   Data Type: VARCHAR(30)
+
+8. orderDate
+   Data Type: DATE
+
